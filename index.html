@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Fitness & Nutrition Tracker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav{
+    background:#1b5e20;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:30px;
+}
+
+.hero img{
+    width:300px;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin:10px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    margin:20px 0;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 8px rgba(0,0,0,.1);
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.box{
+    background:#e8f5e9;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.box h1{
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    background:#4caf50;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#2e7d32;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+.exercise{
+    background:#f1f8e9;
+    margin:10px 0;
+    padding:15px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.exercise label{
+    cursor:pointer;
+}
+
+.exercise input{
+    width:auto;
+    margin-right:10px;
+}
+
+.completed{
+    background:#c8e6c9;
+    text-decoration:line-through;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.hero img{
+    width:100%;
+    height:auto;
+}
+
+nav a{
+    display:block;
+    margin:10px 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏋 Smart Fitness & Nutrition Tracker</h1>
+    <p>Track Calories • Exercise • BMI • Water Intake</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#calories">Calories</a>
+    <a href="#water">Water</a>
+    <a href="#bmi">BMI</a>
+    <a href="#exercise">Exercise</a>
+</nav>
+
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800"
+         alt="Healthy Food">
+
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800"
+         alt="Workout">
+</section>
+
+<div class="container">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="card">
+
+        <h2>📊 Dashboard</h2>
+
+        <div class="dashboard">
+
+            <div class="box">
+                <h3>Total Calories</h3>
+                <h1 id="totalCalories">0</h1>
+            </div>
+
+            <div class="box">
+                <h3>Water Intake</h3>
+                <h1 id="waterCount">0 L</h1>
+            </div>
+
+            <div class="box">
+                <h3>BMI</h3>
+                <h1 id="bmiResult">0</h1>
+            </div>
+
+            <div class="box">
+                <h3>Exercises Done</h3>
+                <h1 id="completedCount">0/6</h1>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Calorie Tracker -->
+    <section id="calories" class="card">
+
+        <h2>🍎 Calorie Tracker</h2>
+
+        <input type="text"
+               id="food"
+               placeholder="Food Name">
+
+        <input type="number"
+               id="quantity"
+               placeholder="Quantity (grams)">
+
+        <input type="number"
+               id="caloriesInput"
+               placeholder="Calories">
+
+        <button onclick="addFood()">
+            Add Food
+        </button>
+
+        <br><br>
+
+        <ul id="foodList"></ul>
+
+        <br>
+
+        <button onclick="saveCalories()">
+            Save Today's Calories
+        </button>
+
+        <h3 style="margin-top:20px;">
+            Weekly Calorie History
+        </h3>
+
+        <ul id="weeklyList"></ul>
+
+    </section>
+
+    <!-- Water Tracker -->
+    <section id="water" class="card">
+
+        <h2>💧 Water Intake Tracker</h2>
+
+        <p>
+            Click every time you drink 250 ml water.
+        </p>
+
+        <br>
+
+        <button onclick="drinkWater()">
+            Add 250 ml
+        </button>
+
+    </section>
+
+    <!-- BMI -->
+    <section id="bmi" class="card">
+
+        <h2>⚖ BMI Calculator</h2>
+
+        <input type="number"
+               id="weight"
+               placeholder="Weight (kg)">
+
+        <input type="number"
+               id="height"
+               placeholder="Height (cm)">
+
+        <button onclick="calculateBMI()">
+            Calculate BMI
+        </button>
+
+    </section>
+
+    <!-- Exercise -->
+    <section id="exercise" class="card">
+
+        <h2>🏃 Daily Exercise Plan</h2>
+
+        <div class="exercise">
+            <label>
+                <input type="checkbox" onchange="updateExercise()">
+                🚶 Walking - 30 Minutes
+            </label>
+        </div>
+
+        <div class="exercise">
+            <label>
+                <input type="checkbox" onchange="updateExercise()">
+                🏃 Jogging - 20 Minutes
+            </label>
+        </div>
+
+        <div class="exercise">
+            <label>
+                <input type="checkbox" onchange="updateExercise()">
+                🚴 Cycling - 30 Minutes
+            </label>
+        </div>
+
+        <div class="exercise">
+            <label>
+                <input type="checkbox" onchange="updateExercise()">
+                🧘 Yoga - 15 Minutes
+            </label>
+        </div>
+
+        <div class="exercise">
+            <label>
+                <input type="checkbox" onchange="updateExercise()">
+                💪 Push-Ups - 3 Sets × 10
+            </label>
+        </div>
+
+        <div class="exercise">
+            <label>
+                <input type="checkbox" onchange="updateExercise()">
+                🏋 Squats - 3 Sets × 15
+            </label>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+let totalCalories = 0;
+let water = 0;
+
+function addFood(){
+
+    let food =
+        document.getElementById("food").value;
+
+    let quantity =
+        document.getElementById("quantity").value;
+
+    let calories =
+        parseInt(
+        document.getElementById("caloriesInput").value
+    );
+
+    if(food === "" ||
+       quantity === "" ||
+       isNaN(calories)){
+
+        alert("Please fill all fields");
+        return;
+    }
+
+    totalCalories += calories;
+
+    document.getElementById(
+        "totalCalories"
+    ).innerText = totalCalories;
+
+    let li = document.createElement("li");
+
+    li.innerHTML =
+        `${food} | ${quantity} g | ${calories} Calories`;
+
+    document.getElementById("foodList")
+        .appendChild(li);
+
+    document.getElementById("food").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("caloriesInput").value = "";
+}
+
+function saveCalories(){
+
+    let weekly =
+        JSON.parse(
+        localStorage.getItem("weeklyCalories")
+    ) || [];
+
+    weekly.push({
+        date:new Date().toLocaleDateString(),
+        calories:totalCalories
+    });
+
+    if(weekly.length > 7){
+        weekly.shift();
+    }
+
+    localStorage.setItem(
+        "weeklyCalories",
+        JSON.stringify(weekly)
+    );
+
+    showWeekly();
+
+    alert("Calories Saved!");
+}
+
+function showWeekly(){
+
+    let weekly =
+        JSON.parse(
+        localStorage.getItem("weeklyCalories")
+    ) || [];
+
+    let list =
+        document.getElementById("weeklyList");
+
+    list.innerHTML = "";
+
+    weekly.forEach(item=>{
+
+        let li =
+            document.createElement("li");
+
+        li.innerHTML =
+            `${item.date} ➜ ${item.calories} Calories`;
+
+        list.appendChild(li);
+    });
+}
+
+function drinkWater(){
+
+    water += 0.25;
+
+    document.getElementById(
+        "waterCount"
+    ).innerText =
+    water.toFixed(2) + " L";
+}
+
+function calculateBMI(){
+
+    let weight =
+        document.getElementById("weight").value;
+
+    let height =
+        document.getElementById("height").value / 100;
+
+    if(weight === "" || height === ""){
+        return;
+    }
+
+    let bmi =
+        (weight / (height * height))
+        .toFixed(2);
+
+    document.getElementById(
+        "bmiResult"
+    ).innerText = bmi;
+}
+
+function updateExercise(){
+
+    let checked =
+        document.querySelectorAll(
+            '#exercise input:checked'
+        ).length;
+
+    document.getElementById(
+        "completedCount"
+    ).innerText = checked + "/6";
+
+    let exercises =
+        document.querySelectorAll(".exercise");
+
+    exercises.forEach(item=>{
+
+        let checkbox =
+            item.querySelector("input");
+
+        if(checkbox.checked){
+            item.classList.add("completed");
+        }
+        else{
+            item.classList.remove("completed");
+        }
+    });
+}
+
+showWeekly();
+
+</script>
+
+</body>
+</html>
